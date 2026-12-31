@@ -1,5 +1,7 @@
 # Jarvis per Android
 
+### [⬇ Scarica l'app (APK, beta)](https://github.com/mirkoparente/Jarvis-android/releases)
+
 Un assistente vocale **in italiano che gira sul telefono**. Dici «Jarvis», anche a schermo spento, e lui mette la sveglia,
 legge il calendario, prende appunti, segna le spese, legge i messaggi e risponde alle domande.
 
@@ -136,7 +138,15 @@ Android 12 o successivo e processore arm64. Il resto dipende da quanta RAM hai:
 
 **Serve:** un telefono adatto (vedi sopra) e circa 3,5 GB liberi, o 1 GB per i soli comandi.
 
-Per compilarla: JDK 17 e Android SDK 36. Due pezzi pesanti non sono nel progetto e vanno aggiunti a mano:
+1. Dal telefono apri la [pagina delle versioni](https://github.com/mirkoparente/Jarvis-android/releases) e, sotto «Assets» della più recente, tocca `Jarvis.apk` (129 MB).
+2. Aprilo e consenti l'installazione. Android può avvisare che l'app è sconosciuta, perché non arriva dal Play Store.
+3. Apri Jarvis e segui la configurazione guidata.
+
+Per aggiornarla installa la versione nuova sopra la vecchia: impostazioni e modelli restano.
+
+### Compilarla da soli
+
+Servono JDK 17 e Android SDK 36. Due pezzi pesanti non sono nel progetto e vanno aggiunti a mano:
 1. l'AAR di sherpa-onnx 2.0.4 in `app/libs/sherpa-onnx.aar`;
 2. il contenuto di [`vosk-model-small-it-0.22`](https://alphacephei.com/vosk/models) in `app/src/main/assets/vosk-it`.
 

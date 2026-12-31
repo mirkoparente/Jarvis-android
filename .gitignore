@@ -1,0 +1,9 @@
+.gradle/
+build/
+local.properties
+.kotlin/
+app/libs/*.aar
+app/src/main/assets/vosk-it/
+*.apk
+*.jks
+firma.properties

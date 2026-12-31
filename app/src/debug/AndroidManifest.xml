@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- prove dal PC via cavo: DUMP ce l'ha solo adb, le altre app non possono usarlo -->
+        <receiver android:name="it.jarvis.telefono.Prova" android:exported="true" android:permission="android.permission.DUMP">
+            <intent-filter><action android:name="it.jarvis.telefono.PROVA" /></intent-filter>
+        </receiver>
+    </application>
+</manifest>

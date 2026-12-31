@@ -116,9 +116,25 @@ le domande libere e per le foto, e si libera dopo 5 minuti.
 | Domande e foto | [Gemma 4 E2B](https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm) con LiteRT-LM; a scelta [E4B](https://huggingface.co/litert-community/gemma-4-E4B-it-litert-lm), più intelligente e più lento (altri 3,5 GB) |
 | Meteo | [Open-Meteo](https://open-meteo.com/), gratis solo per uso non commerciale |
 
+## Che telefono serve
+
+Android 12 o successivo e processore arm64. Il resto dipende da quanta RAM hai:
+
+| RAM del telefono | Cosa puoi usare | RAM occupata da Jarvis | Da scaricare |
+|---|---|---|---|
+| 6 GB | solo i comandi: sveglie, note, spese, messaggi, chiamate… | circa 1 GB | 670 MB |
+| 8 GB | anche domande libere e foto, con il modello **Veloce** (Gemma 4 E2B) | circa 3,5 GB | altri 2,5 GB |
+| 12 GB o più | il modello **Più intelligente** (Gemma 4 E4B), che sbaglia meno | circa 6 GB | altri 3,5 GB |
+
+- La RAM occupata è misurata su un POCO F8 Pro da 12 GB, memoria della scheda grafica compresa. Gli altri telefoni non sono ancora stati
+  provati: le righe da 6 e 8 GB sono una stima.
+- Gemma occupa memoria solo quando fai una domanda libera o una foto, e si libera dopo 5 minuti. Per il resto del tempo Jarvis resta a circa 1 GB.
+- Con poca RAM, al primo avvio scegli «Solo la voce (670 MB)»: i comandi funzionano lo stesso.
+- Conta anche il processore: su un telefono vecchio le risposte arrivano più lentamente.
+
 ## Installazione
 
-**Serve:** Android 12 o successivo, processore arm64, circa 3,5 GB liberi e un telefono potente (provato con 12 GB di RAM).
+**Serve:** un telefono adatto (vedi sopra) e circa 3,5 GB liberi, o 1 GB per i soli comandi.
 
 Per compilarla: JDK 17 e Android SDK 36. Due pezzi pesanti non sono nel progetto e vanno aggiunti a mano:
 1. l'AAR di sherpa-onnx 2.0.4 in `app/libs/sherpa-onnx.aar`;

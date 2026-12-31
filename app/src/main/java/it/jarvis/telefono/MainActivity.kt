@@ -136,6 +136,8 @@ class ImpostazioniActivity : Schermata() {
         titolo("SPESE"); scelta("Segna da solo i pagamenti di Google Wallet (serve il permesso dei messaggi)", imp.wallet) { imp.wallet = it }
         titolo("PERMESSI"); aggiungi(tasto("RIAPRI LA CONFIGURAZIONE GUIDATA") { imp.passo = 0; startActivity(Intent(this, ConfigurazioneActivity::class.java)) }, 8, dp(48))
         titolo("NOTE, LISTA E SPESE"); aggiungi(scritta("Sono nella cartella Documenti/Jarvis.", 14f, MUTO), 6)
+        titolo("TI SONO UTILE?"); aggiungi(scritta("Jarvis è gratuito e senza pubblicità. Se ti va, puoi offrire un caffè a chi lo ha fatto: si apre la pagina Ko-fi nel browser.", 13f, MUTO), 6)
+        aggiungi(tasto("OFFRIMI UN CAFFÈ") { try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://ko-fi.com/jarvisandroid"))) } catch (_: android.content.ActivityNotFoundException) {} }, 8, dp(48))
     }
 
     /** Gli effetti sulla voce: ogni nome da robot accende il suo, ma si possono mescolare. */

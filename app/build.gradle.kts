@@ -15,8 +15,8 @@ android {
         applicationId = "it.jarvis.telefono"
         minSdk = 31
         targetSdk = 36
-        versionCode = 6
-        versionName = "1.5"
+        versionCode = 7
+        versionName = "1.6"
         manifestPlaceholders["nome"] = "Jarvis"
         ndk { abiFilters += "arm64-v8a" }
     }

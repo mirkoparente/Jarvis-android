@@ -1,5 +1,7 @@
 # Jarvis per Android
 
+<p align="center"><img src="immagini/globo.gif" width="360" alt="Il globo di Jarvis: blu quando aspetta, oro quando ascolta, pensa e parla"></p>
+
 Un assistente vocale **in italiano che gira sul telefono**. Dici «Jarvis», anche a schermo spento, e lui mette la sveglia,
 legge il calendario, prende appunti, segna le spese, legge i messaggi e risponde alle domande.
 
@@ -7,6 +9,12 @@ Riconoscimento vocale e intelligenza artificiale lavorano sul telefono: niente a
 dell'app. Quasi tutto funziona anche in modalità aereo.
 
 > Progetto personale, nato per un solo telefono (POCO F8 Pro, Android 17). Su altri potrebbe servire qualche aggiustamento.
+
+<p align="center">
+  <img src="immagini/principale.png" width="32%" alt="Schermata principale con una domanda e la risposta">
+  <img src="immagini/configurazione.png" width="32%" alt="Primo avvio: scelta del nome e del colore">
+  <img src="immagini/impostazioni.png" width="32%" alt="Impostazioni con le frasi che si possono dire">
+</p>
 
 ## Cosa puoi dirgli
 

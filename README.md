@@ -171,6 +171,11 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 **Ancora da provare dal vivo:** pagamento vero con Wallet, invio di una risposta, funzioni dell'auto e parcheggio, scatto dalla
 fotocamera.
 
+## Offrimi un caffè
+
+Jarvis è gratuito, senza pubblicità e lo resterà. Se ti è utile, puoi [offrirmi un caffè su Ko-fi](https://ko-fi.com/jarvisandroid) ☕
+Aiuta anche segnalare un problema o dire su quale telefono funziona, nelle [Issues](https://github.com/mirkoparente/Jarvis-android/issues).
+
 ## Note
 
 Progetto amatoriale, senza legami con Marvel, Disney, Google, Meta o Xiaomi: i nomi citati appartengono ai rispettivi

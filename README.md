@@ -144,6 +144,11 @@ Android 12 o successivo e processore arm64. Il resto dipende da quanta RAM hai:
 
 Per aggiornarla installa la versione nuova sopra la vecchia: impostazioni e modelli restano.
 
+**Al primo avvio** una configurazione guidata scarica i modelli (670 MB per la voce, 2,5 GB per Gemma, in Wi-Fi), chiede i permessi
+uno alla volta spiegando a cosa servono e fa la prova finale. Si riapre dalle Impostazioni.
+
+Se il permesso per i messaggi è grigio: Informazioni app → tre puntini → «Consenti impostazioni con limitazioni».
+
 ### Compilarla da soli
 
 Servono JDK 17 e Android SDK 36. Due pezzi pesanti non sono nel progetto e vanno aggiunti a mano:
@@ -154,11 +159,6 @@ Servono JDK 17 e Android SDK 36. Due pezzi pesanti non sono nel progetto e vanno
 ./gradlew testDebugUnitTest assembleDebug
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
-
-**Al primo avvio** una configurazione guidata scarica i modelli (670 MB per la voce, 2,5 GB per Gemma, in Wi-Fi), chiede i permessi
-uno alla volta spiegando a cosa servono e fa la prova finale. Si riapre dalle Impostazioni.
-
-Se il permesso per i messaggi è grigio: Informazioni app → tre puntini → «Consenti impostazioni con limitazioni».
 
 ## Limiti
 

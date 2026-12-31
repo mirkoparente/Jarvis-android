@@ -136,6 +136,7 @@ class ImpostazioniActivity : Schermata() {
         titolo("SPESE"); scelta("Segna da solo i pagamenti di Google Wallet (serve il permesso dei messaggi)", imp.wallet) { imp.wallet = it }
         titolo("PERMESSI"); aggiungi(tasto("RIAPRI LA CONFIGURAZIONE GUIDATA") { imp.passo = 0; startActivity(Intent(this, ConfigurazioneActivity::class.java)) }, 8, dp(48))
         titolo("NOTE, LISTA E SPESE"); aggiungi(scritta("Sono nella cartella Documenti/Jarvis.", 14f, MUTO), 6)
+        titolo("AGGIORNAMENTI"); aggiornamenti()
         titolo("TI SONO UTILE?"); aggiungi(scritta("Jarvis è gratuito e senza pubblicità. Se ti va, puoi offrire un caffè a chi lo ha fatto: si apre la pagina Ko-fi nel browser.", 13f, MUTO), 6)
         aggiungi(tasto("OFFRIMI UN CAFFÈ") { try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://ko-fi.com/jarvisandroid"))) } catch (_: android.content.ActivityNotFoundException) {} }, 8, dp(48))
     }
@@ -149,6 +150,23 @@ class ImpostazioniActivity : Schermata() {
             Mente.provaVoce(if (e.isEmpty()) "Sono tornato alla voce normale." else "Eccomi, ${imp.titolo}. Adesso ho una voce degna di me.") }
             tasti[e] = t; riga.addView(t, LinearLayout.LayoutParams(0, dp(48), 1f).apply { if (tasti.size > 1) marginStart = dp(8) }) }
         mostra(); aggiungi(riga, 8)
+    }
+
+    /** Chiede a GitHub se c'è una versione nuova, solo al tocco; se c'è, il tasto diventa quello per scaricarla. */
+    private fun aggiornamenti() {
+        val mia = packageManager.getPackageInfo(packageName, 0).versionName.orEmpty(); val stato = scritta("Hai la versione $mia.", 13f, MUTO); aggiungi(stato, 6)
+        val sviluppo = applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE != 0
+        var nuova: Aggiornamenti.Versione? = null; lateinit var t: Button
+        t = tasto("CONTROLLA AGGIORNAMENTI") { val n = nuova
+            if (n != null) { try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(n.indirizzo))) } catch (_: android.content.ActivityNotFoundException) {} }
+            else { t.isEnabled = false; stato.text = "Controllo…"
+                thread { val r = runCatching { Aggiornamenti.ultima() }
+                    runOnUiThread { t.isEnabled = true; val u = r.getOrNull()
+                        stato.text = when { r.isFailure -> "Non riesco a controllare: riprova tra poco, con internet acceso."
+                            u == null || Aggiornamenti.confronta(u.numero, mia) <= 0 -> "Hai la versione $mia: è la più recente."
+                            sviluppo -> "È uscita la ${u.numero}, ma questa è la copia di sviluppo: si aggiorna dal PC."
+                            else -> { nuova = u; t.text = "SCARICA LA ${u.numero}"; "È uscita la ${u.numero}. Scaricala e aprila: si installa sopra questa, impostazioni e modelli restano." } } } } } }
+        aggiungi(t, 8, dp(48))
     }
 
     /** Quale Gemma risponde alle domande libere. Il download si segue da qui. */

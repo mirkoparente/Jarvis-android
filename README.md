@@ -91,6 +91,7 @@ Dal telefono esce qualcosa solo quando usi queste funzioni:
 | Risposte ai messaggi | il testo | l'app di messaggi |
 | «Chiedi al PC» | la domanda | il tuo computer, nella rete di casa |
 | Primo avvio | la richiesta dei modelli | Hugging Face |
+| «Controlla aggiornamenti», solo se lo tocchi | la richiesta dell'elenco delle versioni | GitHub |
 | «Metti… su YouTube» | il titolo cercato | YouTube (le altre app di musica cercano da sole) |
 
 - La voce è la sintesi vocale di Google installata sul telefono, con le voci italiane offline. Se non ce ne sono, si usa quella
@@ -142,7 +143,7 @@ Android 12 o successivo e processore arm64. Il resto dipende da quanta RAM hai:
 2. Aprilo e consenti l'installazione. Android può avvisare che l'app è sconosciuta, perché non arriva dal Play Store.
 3. Apri Jarvis e segui la configurazione guidata.
 
-Per aggiornarla installa la versione nuova sopra la vecchia: impostazioni e modelli restano.
+Per aggiornarla: Impostazioni → «Controlla aggiornamenti» (dalla 1.6), oppure scarica da qui la versione nuova e installala sopra la vecchia. Impostazioni e modelli restano.
 
 **Al primo avvio** una configurazione guidata scarica i modelli (670 MB per la voce, 2,5 GB per Gemma, in Wi-Fi), chiede i permessi
 uno alla volta spiegando a cosa servono e fa la prova finale. Si riapre dalle Impostazioni.

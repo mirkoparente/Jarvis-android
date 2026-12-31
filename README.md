@@ -1,7 +1,5 @@
 # Jarvis per Android
 
-<p align="center"><img src="immagini/globo.gif" width="360" alt="Il globo di Jarvis: blu quando aspetta, oro quando ascolta, pensa e parla"></p>
-
 Un assistente vocale **in italiano che gira sul telefono**. Dici «Jarvis», anche a schermo spento, e lui mette la sveglia,
 legge il calendario, prende appunti, segna le spese, legge i messaggi e risponde alle domande.
 

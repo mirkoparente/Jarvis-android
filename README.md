@@ -1,6 +1,9 @@
 # Jarvis per Android
 
-### [⬇ Scarica l'app (APK, beta)](https://github.com/mirkoparente/Jarvis-android/releases)
+### [⬇ Scarica l'app (APK, beta)](https://github.com/mirkoparente/Jarvis-android/releases/download/v1.6/Jarvis.apk)
+
+Android avviserà che l'app è sconosciuta: è normale, non è sul Play Store. Al primo avvio scarica i modelli
+(almeno 670 MB), meglio col Wi-Fi. [Tutte le versioni](https://github.com/mirkoparente/Jarvis-android/releases)
 
 Un assistente vocale **in italiano che gira sul telefono**. Dici «Jarvis», anche a schermo spento, e lui mette la sveglia,
 legge il calendario, prende appunti, segna le spese, legge i messaggi e risponde alle domande.

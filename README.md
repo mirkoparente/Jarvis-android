@@ -1,6 +1,6 @@
 # Jarvis per Android
 
-### [⬇ Scarica l'app (APK, beta)](https://github.com/mirkoparente/Jarvis-android/releases/download/v1.6/Jarvis.apk)
+### [⬇ Scarica l'app (APK, beta)](https://github.com/mirkoparente/Jarvis-android/releases/latest/download/Jarvis.apk)
 
 Android avviserà che l'app è sconosciuta: è normale, non è sul Play Store. Al primo avvio scarica i modelli
 (almeno 670 MB), meglio col Wi-Fi. [Tutte le versioni](https://github.com/mirkoparente/Jarvis-android/releases)

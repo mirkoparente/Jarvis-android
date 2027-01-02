@@ -172,7 +172,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 - I messaggi già aperti non li vede, e risponde solo a chi ti ha appena scritto.
 - Wallet dipende dal testo delle notifiche di Google: se cambia, va aggiornato. Contanti e carta fisica non li vede.
 
-**Ancora da provare dal vivo:** pagamento vero con Wallet, invio di una risposta, funzioni dell'auto e parcheggio, scatto dalla
+**Ancora da provare dal vivo:** pagamento vero con Wallet, invio di una risposta, scatto dalla
 fotocamera.
 
 ## Offrimi un caffè

@@ -40,7 +40,18 @@ object Auto {
         dentro = ora
         if (ora) { if (SystemClock.elapsedRealtime() - uscita > 120_000 || uscita == 0L)                       // non a ogni perdita di segnale
             Mente.annuncia(Risposta("Buon viaggio, ${imp.titolo}. Dove la porto?", inizio = "portami a ")) }
-        else { uscita = SystemClock.elapsedRealtime(); if (Stato.servizio != null && permesso()) thread { try { parcheggia() } catch (e: Exception) { Log.w("Jarvis", "parcheggio: ${e.javaClass.simpleName}") } } }
+        else { uscita = SystemClock.elapsedRealtime(); if (Stato.servizio != null) thread { segnaDaSolo() } }
+    }
+
+    /** Scesi dall'auto: se non riesce a segnare il posto lo dice subito, invece di lasciarlo scoprire quando si cerca la macchina. */
+    private fun segnaDaSolo() {
+        val metri = try { if (permesso()) parcheggia() else null } catch (e: Exception) { Log.w("Jarvis", "parcheggio: ${e.javaClass.simpleName}"); null }
+        if (metri != null || inAuto()) return                                                                  // segnato, oppure era solo una perdita di segnale
+        imp.parcheggio = ""                                                                                   // il posto vecchio non vale più: meglio "non so" che la via di ieri
+        val perche = when { !permesso() -> "mi manca il permesso della posizione"
+            !c.getSystemService(LocationManager::class.java).isLocationEnabled -> "la posizione è spenta"
+            else -> "non trovo la posizione" }
+        Mente.annuncia(Risposta("Non ho potuto segnare il parcheggio, ${imp.titolo}: $perche."))
     }
 
     fun permesso() = c.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
